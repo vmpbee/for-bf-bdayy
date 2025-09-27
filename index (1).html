@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For You 💛</title>
+  <meta name="description" content="A tiny website made with love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1222;           /* background */
+      --card:#171a2e;         /* card background */
+      --text:#e8e9ff;         /* primary text */
+      --muted:#a7abd9;        /* secondary text */
+      --accent:#ffd166;       /* accent color */
+      --accent-2:#6cf2e9;     /* accent 2 */
+      --glass:rgba(255,255,255,.06);
+      --radius:22px;
+      --shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; background:radial-gradient(1200px 600px at 80% -5%, #24306a33, transparent), linear-gradient(180deg,#0d1020 0%, #0f1222 100%); color:var(--text); font-family:Manrope,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+    a{color:inherit}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+    header{
+      position:relative; overflow:hidden; isolation:isolate;
+      background: radial-gradient(500px 200px at -10% 20%, #6cf2e933, transparent),
+                  radial-gradient(600px 300px at 110% -10%, #ffd16622, transparent);
+      border-bottom:1px solid #ffffff14;
+    }
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; padding:88px 0}
+    @media (max-width:900px){.hero{grid-template-columns:1fr; padding:64px 0; text-align:center}}
+    .tag{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:var(--glass); border:1px solid #ffffff18; color:var(--muted); font-weight:600; letter-spacing:.2px}
+    .scribble{font-family:"Nothing You Could Do", cursive; font-size:40px; color:var(--accent); display:block; margin-top:6px}
+    h1{font-size: clamp(38px, 6vw, 72px); line-height:1.05; margin:14px 0 10px; letter-spacing:-.02em}
+    p.lead{color:var(--muted); font-size: clamp(16px, 2.2vw, 20px); max-width:54ch}
+    .hero-card{background: linear-gradient(180deg, #1a1f3a, #151933); border:1px solid #ffffff14; border-radius:var(--radius); box-shadow:var(--shadow); padding:22px}
+    .hero-card img{width:100%; height:360px; object-fit:cover; border-radius:16px; border:1px solid #ffffff10}
+    .chip-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+    .chip{padding:8px 12px; background:var(--glass); border:1px solid #ffffff1a; border-radius:12px; color:var(--muted); font-weight:600}
+    .btn-row{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap}
+    .btn{appearance:none; border:0; background:linear-gradient(180deg,#ffd166,#f7b92f); color:#2b2300; font-weight:800; padding:14px 18px; border-radius:14px; box-shadow:0 8px 20px rgba(255,209,102,.25); cursor:pointer}
+    .btn.ghost{background:transparent; color:var(--text); border:1px solid #ffffff2a}
+    section{padding:56px 0}
+    h2{font-size: clamp(28px, 4.6vw, 40px); margin:0 0 14px}
+    .sub{color:var(--muted); margin-top:-6px}
+
+    /* Cards */
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .card{grid-column: span 4; background:var(--card); border:1px solid #ffffff10; border-radius:18px; padding:20px; box-shadow:var(--shadow)}
+    .card .kicker{font-weight:800; font-size:12px; letter-spacing:.2em; color:var(--accent-2)}
+    .card h3{margin:8px 0 6px}
+    .card p{color:var(--muted)}
+    @media (max-width:900px){.card{grid-column:span 12}}
+
+    /* Timeline */
+    .timeline{position:relative; padding-left:24px}
+    .timeline:before{content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:linear-gradient(var(--accent),transparent)}
+    .t-item{margin:14px 0; padding-left:14px}
+    .t-dot{width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px #ffd16626; position:absolute; left:0; transform:translateX(-5px); margin-top:6px}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    @media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    .gallery img{width:100%; height:210px; object-fit:cover; border-radius:14px; border:1px solid #ffffff12}
+
+    /* Countdown */
+    .countdown{display:flex; gap:16px; flex-wrap:wrap}
+    .unit{background:var(--glass); border:1px solid #ffffff18; border-radius:16px; padding:14px 18px; text-align:center; min-width:90px}
+    .unit .num{font-size:28px; font-weight:800}
+    .unit .lbl{font-size:12px; color:var(--muted); letter-spacing:.2em}
+
+    /* Footer */
+    footer{padding:44px 0; color:var(--muted); border-top:1px solid #ffffff14; text-align:center}
+
+    /* Subtle animations */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .floaty{animation:floaty 6s ease-in-out infinite}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container hero">
+      <div>
+        <span class="tag">Made with love • <span id="year"></span></span>
+        <h1>Hey <span style="color:var(--accent)">[His Name]</span>,<br> this little site is all yours.</h1>
+        <span class="scribble">from me → always</span>
+        <p class="lead">I built this to save our favorite memories, silly moments, and plans. Scroll down for a tiny timeline, a photo wall, and a countdown to our next special day. 💫</p>
+        <div class="btn-row">
+          <a class="btn" href="#memories">Our memories</a>
+          <a class="btn ghost" href="#message">Open my note</a>
+        </div>
+      </div>
+      <div class="hero-card floaty">
+        <!-- Replace the image URL with your own photo together -->
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1600&auto=format&fit=crop" alt="Us" />
+        <div class="chip-row">
+          <span class="chip">📍 Our spot: <strong>City Name</strong></span>
+          <span class="chip">🍜 Favorite: <strong>Ramen + Boba</strong></span>
+          <span class="chip">🎮 Co‑op: <strong>Mario Kart</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="memories">
+      <h2>Favorite Bits & Pieces</h2>
+      <p class="sub">A few little cards I’ll keep adding to. Click to edit the text like a journal.</p>
+      <div class="grid" id="cards">
+        <article class="card" contenteditable>
+          <div class="kicker">FIRST HANGOUT</div>
+          <h3>Park picnic that went goofy 🍓</h3>
+          <p>We laughed at the squirrels and your playlist was perfect. I knew you were special.</p>
+        </article>
+        <article class="card" contenteditable>
+          <div class="kicker">INSIDE JOKE</div>
+          <h3>"Left turn energy" 😂</h3>
+          <p>It still makes me smile every time we cross that intersection.</p>
+        </article>
+        <article class="card" contenteditable>
+          <div class="kicker">SMALL THING</div>
+          <h3>You make mornings soft</h3>
+          <p>Your good‑morning texts are my favorite notification.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h2>Our Tiny Timeline</h2>
+      <p class="sub">Milestones that matter to us.</p>
+      <div class="timeline">
+        <div class="t-item"><span class="t-dot"></span><strong>We matched</strong> — Jan 14, 2024</div>
+        <div class="t-item"><span class="t-dot"></span><strong>First date</strong> — Feb 02, 2024</div>
+        <div class="t-item"><span class="t-dot"></span><strong>Official</strong> — Apr 11, 2024</div>
+      </div>
+    </section>
+
+    <section id="photos">
+      <h2>Photo Wall</h2>
+      <p class="sub">Drop pics here or paste image URLs — it auto‑saves in your browser.</p>
+      <div class="gallery" id="gallery"></div>
+      <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap">
+        <input id="urlInput" type="url" placeholder="Paste image URL…" style="flex:1; padding:12px 14px; border-radius:12px; border:1px solid #ffffff2a; background:var(--glass); color:var(--text)">
+        <button class="btn" id="addUrl">Add</button>
+        <button class="btn ghost" id="clearPhotos">Clear</button>
+      </div>
+    </section>
+
+    <section id="count">
+      <h2>Countdown to Our Next Thing</h2>
+      <p class="sub">Set the date below (anniversary, trip, concert!).</p>
+      <div class="countdown" id="countdown">
+        <div class="unit"><div class="num" id="d">0</div><div class="lbl">DAYS</div></div>
+        <div class="unit"><div class="num" id="h">0</div><div class="lbl">HOURS</div></div>
+        <div class="unit"><div class="num" id="m">0</div><div class="lbl">MINUTES</div></div>
+        <div class="unit"><div class="num" id="s">0</div><div class="lbl">SECONDS</div></div>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+        <input id="dateInput" type="datetime-local" style="padding:12px 14px; border-radius:12px; border:1px solid #ffffff2a; background:var(--glass); color:var(--text)">
+        <button class="btn" id="saveDate">Save Date</button>
+      </div>
+    </section>
+
+    <section id="message">
+      <h2>A Note for You</h2>
+      <p class="sub">Write anything here. It saves locally only for you two.</p>
+      <article class="card" style="grid-column:span 12" contenteditable id="note">
+        Dear [His Name],<br><br>
+        I love your laugh, your kindness, and how you hype me up. Thanks for being my favorite person.
+        <br><br>— [Your Name]
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Made with 💛 by me. <span style="opacity:.7">(P.S. you can press Ctrl/Cmd+S to export this page.)</span>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Local storage helpers
+    const LS = {
+      get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+      set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+    };
+
+    // Editable note autosave
+    const note = document.getElementById('note');
+    note.innerHTML = LS.get('note-html', note.innerHTML);
+    note.addEventListener('input', () => LS.set('note-html', note.innerHTML));
+
+    // Cards autosave
+    const cards = document.getElementById('cards');
+    const savedCards = LS.get('cards-html', null);
+    if(savedCards) cards.innerHTML = savedCards;
+    cards.addEventListener('input', () => LS.set('cards-html', cards.innerHTML));
+
+    // Gallery add/remove + autosave
+    const gallery = document.getElementById('gallery');
+    const urlInput = document.getElementById('urlInput');
+    const addBtn = document.getElementById('addUrl');
+    const clearBtn = document.getElementById('clearPhotos');
+
+    function renderGallery(list){
+      gallery.innerHTML = '';
+      list.forEach((src, i)=>{
+        const img = document.createElement('img');
+        img.src = src; img.alt = 'memory '+(i+1);
+        img.title = 'Click to remove';
+        img.addEventListener('click',()=>{
+          const arr = LS.get('photos', []);
+          arr.splice(i,1); LS.set('photos', arr); renderGallery(arr);
+        });
+        gallery.appendChild(img);
+      })
+    }
+    const photos = LS.get('photos', [
+      'https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1600&auto=format&fit=crop'
+    ]);
+    renderGallery(photos);
+
+    addBtn.onclick = ()=>{
+      const url = urlInput.value.trim();
+      if(!url) return;
+      const arr = LS.get('photos', []); arr.unshift(url); LS.set('photos', arr); urlInput.value=''; renderGallery(arr);
+    }
+    clearBtn.onclick = ()=>{ LS.set('photos', []); renderGallery([]); }
+
+    // Drag & drop local images
+    gallery.addEventListener('dragover', e=>{ e.preventDefault(); })
+    gallery.addEventListener('drop', e=>{
+      e.preventDefault();
+      const files = [...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));
+      files.forEach(file=>{
+        const reader = new FileReader();
+        reader.onload = (ev)=>{
+          const arr = LS.get('photos', []); arr.unshift(ev.target.result); LS.set('photos', arr); renderGallery(arr);
+        }
+        reader.readAsDataURL(file);
+      })
+    })
+
+    // Countdown
+    const dEl = document.getElementById('d');
+    const hEl = document.getElementById('h');
+    const mEl = document.getElementById('m');
+    const sEl = document.getElementById('s');
+    const dateInput = document.getElementById('dateInput');
+    const saveDate = document.getElementById('saveDate');
+
+    let target = LS.get('target-date', null);
+    if(target){ dateInput.value = target; }
+
+    function tick(){
+      if(!target){ dEl.textContent=hEl.textContent=mEl.textContent=sEl.textContent='0'; return; }
+      const diff = new Date(target) - new Date();
+      if(diff <= 0){ dEl.textContent='0';hEl.textContent='0';mEl.textContent='0';sEl.textContent='0'; return; }
+      const d = Math.floor(diff/864e5);
+      const h = Math.floor(diff%864e5/36e5);
+      const m = Math.floor(diff%36e5/6e4);
+      const s = Math.floor(diff%6e4/1e3);
+      dEl.textContent=d; hEl.textContent=h; mEl.textContent=m; sEl.textContent=s;
+    }
+    saveDate.onclick = ()=>{ target = dateInput.value; LS.set('target-date', target); tick(); }
+    tick(); setInterval(tick, 1000);
+
+    // Quick export to HTML
+    document.addEventListener('keydown', (e)=>{
+      if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's'){
+        e.preventDefault();
+        const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+        const url = URL.createObjectURL(blob);
+        const a = Object.assign(document.createElement('a'), {href:url, download:'for-you.html'});
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      }
+    })
+  </script>
+</body>
+</html>
